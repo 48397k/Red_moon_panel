@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>RED MOON | VPN CONTROL</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <div class="logo">◉</div>
+        <div class="eyebrow">RED MOON SECURITY SYSTEM</div>
+        <h1>خوش آمدید</h1>
+        <p>برای ورود به مرکز مدیریت رمز عبور را وارد کنید.</p>
+
+        <input id="adminPassword" type="password"
+               placeholder="رمز عبور مدیر">
+
+        <button id="loginButton" class="primary">
+            ورود به پنل
+        </button>
+
+        <div id="loginError" class="error"></div>
+
+        <small>RED MOON • VERSION 100.0.0.1</small>
+    </div>
+</div>
+
+<div id="dashboard" class="layout hidden">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">◉</div>
+            <div>
+                <strong>RED MOON</strong>
+                <small>VPN CONTROL ULTRA</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="#overview" class="nav active">▦ داشبورد</a>
+        <a href="#users" class="nav">♙ کاربران</a>
+        <a href="#services" class="nav">◈ سرویس‌ها</a>
+        <a href="#activity" class="nav">⌁ گزارش فعالیت</a>
+
+        <div class="sidebar-bottom">
+            <div class="version">
+                VERSION 100.0.0.1
+                <small>ULTRA RED EDITION</small>
+            </div>
+            <button id="logoutButton" class="logout">
+                خروج از حساب
+            </button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header" id="overview">
+            <div>
+                <div class="eyebrow">SERVER CONTROL CENTER</div>
+                <h1>داشبورد مدیریت</h1>
+                <p>مرکز فرماندهی RED MOON</p>
+            </div>
+
+            <div class="header-right">
+                <span class="online">
+                    <i></i> سیستم آنلاین
+                </span>
+                <div class="avatar">RM</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span class="eyebrow">RED MOON NETWORK</span>
+                <h2>قدرت در دستان توست.</h2>
+                <p>
+                    مدیریت متمرکز سرور، کاربران و سرویس‌های شبکه
+                    در یک محیط حرفه‌ای.
+                </p>
+                <div class="hero-tags">
+                    <span>VERSION 100.0.0.1</span>
+                    <span>GO BACKEND</span>
+                    <span>SQLITE DATABASE</span>
+                </div>
+            </div>
+            <div class="moon">RM</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <span>کل کاربران</span>
+                <strong id="totalClients">0</strong>
+                <small>SQLite Records</small>
+            </div>
+
+            <div class="stat">
+                <span>Xray Engine</span>
+                <strong id="xrayStatus">—</strong>
+                <small>Service Status</small>
+            </div>
+
+            <div class="stat">
+                <span>WireGuard</span>
+                <strong id="wgStatus">—</strong>
+                <small>Service Status</small>
+            </div>
+
+            <div class="stat">
+                <span>OpenVPN</span>
+                <strong id="ovpnStatus">—</strong>
+                <small>Service Status</small>
+            </div>
+        </section>
+
+        <section class="grid">
+
+            <div class="panel" id="users">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">USER MANAGEMENT</span>
+                        <h3>ساخت کاربر جدید</h3>
+                    </div>
+                    <span class="tag">NEW USER</span>
+                </div>
+
+                <form id="createForm">
+                    <label>نام کاربر</label>
+                    <input id="clientName"
+                           required maxlength="60"
+                           placeholder="مثلاً PAYA-001">
+
+                    <div class="form-row">
+                        <div>
+                            <label>پروتکل</label>
+                            <select id="clientProtocol">
+                                <option value="vless">VLESS</option>
+                                <option value="vmess">VMess</option>
+                                <option value="trojan">Trojan</option>
+                                <option value="shadowsocks">Shadowsocks</option>
+                                <option value="wireguard">WireGuard</option>
+                                <option value="openvpn">OpenVPN</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>پورت</label>
+                            <input id="clientPort"
+                                   type="number"
+                                   min="1" max="65535"
+                                   value="443">
+                        </div>
+                    </div>
+
+                    <button class="primary" type="submit">
+                        + ساخت کاربر
+                    </button>
+
+                    <div id="createMessage" class="message"></div>
+                </form>
+            </div>
+
+            <div class="panel" id="services">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">SYSTEM SERVICES</span>
+                        <h3>وضعیت موتورهای VPN</h3>
+                    </div>
+                    <span class="tag">SERVER</span>
+                </div>
+
+                <div class="service">
+                    <div class="service-icon">X</div>
+                    <div>
+                        <b>Xray Core</b>
+                        <small>VLESS / VMess / Trojan / SS</small>
+                    </div>
+                    <span id="xrayBadge" class="badge">CHECKING</span>
+                </div>
+
+                <div class="service">
+                    <div class="service-icon">W</div>
+                    <div>
+                        <b>WireGuard</b>
+                        <small>WireGuard Engine</small>
+                    </div>
+                    <span id="wgBadge" class="badge">CHECKING</span>
+                </div>
+
+                <div class="service">
+                    <div class="service-icon">O</div>
+                    <div>
+                        <b>OpenVPN</b>
+                        <small>OpenVPN Engine</small>
+                    </div>
+                    <span id="ovpnBadge" class="badge">CHECKING</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel table-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">CLIENT DIRECTORY</span>
+                    <h3>مدیریت کاربران</h3>
+                </div>
+
+                <button id="refreshButton" class="outline">
+                    بروزرسانی ↻
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نام</th>
+                            <th>پروتکل</th>
+                            <th>پورت</th>
+                            <th>وضعیت</th>
+                            <th>اطلاعات</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientTable">
+                        <tr>
+                            <td colspan="6">در حال بارگذاری...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel table-panel" id="activity">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">SYSTEM LOGS</span>
+                    <h3>آخرین فعالیت‌ها</h3>
+                </div>
+            </div>
+
+            <div id="logs" class="logs">
+                در حال دریافت گزارش‌ها...
+            </div>
+        </section>
+
+        <footer>
+            RED MOON CONTROL CORE
+            <span>•</span>
+            VERSION 100.0.0.1
+            <span>•</span>
+            PAYA EDITION
+        </footer>
+
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

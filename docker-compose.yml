@@ -1,0 +1,22 @@
+
+services:
+  red-moon:
+    build: .
+    container_name: red-moon
+    restart: unless-stopped
+
+    ports:
+      - "2053:2053"
+
+    environment:
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
+      PUBLIC_HOST: "${PUBLIC_HOST}"
+      LISTEN_ADDR: "0.0.0.0:2053"
+      DB_PATH: "/app/data/redmoon.db"
+      COOKIE_SECURE: "false"
+
+    volumes:
+      - ./data:/app/data
+
+    security_opt:
+      - no-new-privileges:true
